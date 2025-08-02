@@ -1,7 +1,6 @@
 import { initializeApp } from "firebase/app";
-import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
-import { getStorage } from "firebase/storage";
+import { getStorage, connectStorageEmulator } from "firebase/storage";
 
 const firebaseConfig = {
 	apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
@@ -14,8 +13,11 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
 const firestore = getFirestore(app);
 const storage = getStorage(app);
+// ⚠️ Only use emulator locally
+if (location.hostname === "localhost") {
+	connectStorageEmulator(storage, "localhost", 9199);
+}
 
-export { app, auth, firestore, storage };
+export { app, firestore, storage };
